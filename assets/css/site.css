@@ -1,0 +1,139 @@
+/* ==========================================================================
+   The Mister Family — extra styles
+   theme.json handles colors, fonts and spacing. This file handles the pieces
+   theme.json can't: the card-style hero, the timeline, photo stacks and the
+   kids' favorites cards. Each section matches a pattern in /patterns.
+   ========================================================================== */
+
+/* ---- small shared bits ---- */
+.mf-eyebrow,
+.mf-date,
+.mf-q,
+.mf-age {
+	font-family: var(--wp--preset--font-family--sans);
+	text-transform: uppercase;
+	letter-spacing: .28em;
+	font-weight: 600;
+	font-size: 11px;
+}
+.mf-footer .mf-eyebrow { font-weight: 500; letter-spacing: .35em; font-size: 10px; opacity: .6; }
+.mf-lede { letter-spacing: .04em; opacity: .85; margin-top: .25rem !important; }
+.mf-header .wp-block-site-title a { color: inherit; }
+
+/* ---- hero: laid out like the card (hero.php) ---- */
+.mf-hero {
+	text-align: center;
+	padding-top: clamp(24px, 5vw, 60px);
+	padding-bottom: clamp(40px, 6vw, 80px);
+	overflow: hidden;
+}
+.mf-hero > * { margin-block-start: 0 !important; }
+.mf-hero .mf-word { position: relative; z-index: 2; margin: 0; }
+.mf-hero .mf-word img { width: 100%; height: auto; display: block; }
+.mf-hero .mf-w1 { margin-bottom: -4.2% !important; }
+.mf-hero .mf-w2 { margin-top: -3.6% !important; }
+.mf-hero .mf-pic { position: relative; z-index: 1; width: 63%; margin: 0 auto !important; }
+.mf-hero .mf-photo { margin: 0; }
+.mf-hero .mf-photo img { width: 100%; aspect-ratio: 564 / 779; object-fit: cover; object-position: 50% 60%; display: block; }
+.mf-hero .mf-sig {
+	position: absolute; left: calc(100% + 10px); bottom: 4px; margin: 0;
+	writing-mode: vertical-rl; transform: rotate(180deg);
+	font-family: var(--wp--preset--font-family--sans);
+	font-size: clamp(10px, 1.3vw, 14px); letter-spacing: .14em; white-space: nowrap;
+	color: var(--wp--preset--color--red);
+}
+
+/* ---- red bands (our-year.php, kids-favorites.php) ---- */
+.mf-band p { line-height: 1.7; }
+
+/* ---- timeline (timeline.php + moment.php) ---- */
+.mf-timeline { position: relative; margin-top: 2rem !important; }
+.mf-timeline::before {
+	content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px;
+	background: var(--wp--preset--color--red); opacity: .35;
+}
+.mf-moment {
+	position: relative;
+	display: grid !important;
+	grid-template-columns: 1fr 1fr;
+	gap: 70px;
+	align-items: center;
+	padding: 34px 0;
+	margin: 0 !important;
+}
+.mf-moment::after {
+	content: ""; position: absolute; left: 50%; top: 50%;
+	width: 13px; height: 13px; margin: -6px 0 0 -6px; border-radius: 50%;
+	background: var(--wp--preset--color--pink); border: 2px solid var(--wp--preset--color--red);
+}
+.mf-moment-text { text-align: right; }
+.mf-moment-text > * { margin-block: 0 .5rem !important; }
+.mf-moment-text h3 { margin-bottom: .6rem !important; }
+.mf-moment:nth-child(even) .mf-moment-text { order: 2; text-align: left; }
+.mf-moment:nth-child(even) .mf-stack { order: 1; justify-self: end; }
+.mf-date { color: var(--wp--preset--color--red); }
+
+/* Photo stack: the gallery's photos pile on top of each other like prints.
+   Tapping opens the lightbox (enabled in theme.json). */
+.mf-stack.wp-block-gallery {
+	display: grid !important;
+	grid-template-areas: "stack";
+	width: min(300px, 70vw);
+	margin: 0 !important;
+	gap: 0 !important;
+}
+.mf-stack.wp-block-gallery > figure.wp-block-image {
+	grid-area: stack;
+	width: 100% !important;
+	margin: 0 !important;
+	aspect-ratio: 4 / 5;
+	background: #fff;
+	border: 7px solid #fff;
+	box-shadow: 0 14px 30px -12px rgba(0, 0, 0, .45);
+	transition: transform .35s ease;
+}
+.mf-stack.wp-block-gallery > figure.wp-block-image img { width: 100%; height: 100% !important; object-fit: cover; }
+.mf-stack > figure:nth-child(1) { z-index: 3; transform: rotate(-1.5deg); }
+.mf-stack > figure:nth-child(2) { z-index: 2; transform: rotate(5deg) translate(16px, 6px); }
+.mf-stack > figure:nth-child(3) { z-index: 1; transform: rotate(-5deg) translate(-16px, 8px); }
+.mf-stack > figure:nth-child(n+4) { z-index: 0; transform: rotate(2deg); }
+.mf-stack:hover > figure:nth-child(1) { transform: translateY(-6px); }
+.mf-stack:hover > figure:nth-child(2) { transform: rotate(9deg) translate(34px, 4px); }
+.mf-stack:hover > figure:nth-child(3) { transform: rotate(-9deg) translate(-34px, 6px); }
+.mf-stack figcaption { display: none; }
+
+@media (max-width: 760px) {
+	.mf-timeline::before { left: 10px; }
+	.mf-moment { grid-template-columns: 1fr; gap: 22px; padding: 26px 0 26px 38px; }
+	.mf-moment::after { left: 10px; top: 44px; }
+	.mf-moment-text,
+	.mf-moment:nth-child(even) .mf-moment-text { order: 1; text-align: left; }
+	.mf-moment .mf-stack,
+	.mf-moment:nth-child(even) .mf-stack { order: 2; justify-self: start; }
+}
+
+/* ---- kids' favorites (kid-card.php) ---- */
+.mf-favs { gap: 28px !important; align-items: flex-start !important; }
+.mf-fav {
+	background: var(--wp--preset--color--pink);
+	color: var(--wp--preset--color--ink);
+	padding: 18px 18px 26px;
+	box-shadow: 0 20px 40px -22px rgba(0, 0, 0, .5);
+}
+.mf-fav > * { margin-block-start: 0 !important; }
+.mf-fav-photo { margin: 0 0 16px !important; }
+.mf-fav-photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.mf-fav-head {
+	border-bottom: 1px solid currentColor;
+	padding-bottom: 8px;
+	margin-bottom: 6px !important;
+}
+.mf-fav-head h3 { margin: 0; font-size: 2.2rem; color: var(--wp--preset--color--red) !important; }
+.mf-fav-head .mf-age { margin: 0; opacity: .7; font-weight: 500; }
+.mf-fav .mf-q { color: var(--wp--preset--color--red); font-size: 10px; letter-spacing: .22em; margin: 14px 0 0 !important; }
+.mf-fav .mf-a { margin: 3px 0 0 !important; font-size: 16.5px; line-height: 1.45; }
+
+/* ---- family photos (family-photos.php) ---- */
+.mf-photos.wp-block-gallery { --wp--style--unstable-gallery-gap: 14px; gap: 14px; margin-top: 2rem !important; }
+.mf-photos figure img { transition: transform .5s; }
+.mf-photos figure:hover img { transform: scale(1.03); }
