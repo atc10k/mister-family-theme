@@ -43,8 +43,18 @@
 	color: var(--wp--preset--color--red);
 }
 
-/* ---- red bands (our-year.php, kids-favorites.php) ---- */
+/* ---- red bands (our-year.php, kids-favorites.php) ----
+   Scattered pink bows, like the back of the 2026 card. */
+.mf-band {
+	background-image: url(../patterns/bows.svg);
+	background-repeat: repeat;
+	background-size: 900px auto;
+	background-position: center top;
+}
 .mf-band p { line-height: 1.7; }
+@media (max-width: 760px) {
+	.mf-band { background-size: 590px auto; }
+}
 
 /* ---- timeline (timeline.php + moment.php) ---- */
 .mf-timeline { position: relative; margin-top: 2rem !important; }
